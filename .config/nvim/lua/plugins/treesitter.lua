@@ -45,18 +45,17 @@ return {
         local group = vim.api.nvim_create_augroup("NvimTreesitterSetup", { clear = true })
         vim.api.nvim_create_autocmd("FileType", {
           group = group,
-          callback = function()
-            local ok = pcall(vim.treesitter.get_parser, 0)
-            if not ok then
-              return
-            end
+          callback = function(args)
+            local buf = args.buf
 
             if enable_highlight then
-              vim.treesitter.start()
+              if not pcall(vim.treesitter.start, buf) then
+                return
+              end
             end
 
-            if enable_indent then
-              vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+            if enable_indent and pcall(vim.treesitter.get_parser, buf) then
+              vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
             end
           end,
         })
