@@ -38,6 +38,7 @@ return {
 				"svelte",
 				"clangd",
 				"cmake",
+				"gopls",
 			},
 			automatic_enable = { exclude = { "stylua", "basedpyright" } },
 		},
@@ -146,6 +147,10 @@ return {
 				},
 			})
 
+			lspconfig("gopls", {
+				capabilities = capabilities,
+			})
+
 			lspconfig("vtsls", {
 				capabilities = capabilities,
 				root_dir = function(bufnr, cb)
@@ -159,9 +164,6 @@ return {
 
 			lspconfig("ty", {
 				capabilities = capabilities,
-				settings = {
-					ty = {},
-				},
 			})
 
 			lspconfig("ruff", {
